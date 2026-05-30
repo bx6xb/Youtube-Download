@@ -1,0 +1,37 @@
+---
+description: Core standards for the ydl YouTube batch downloader project
+alwaysApply: true
+---
+
+# ydl Project Rules
+
+## Language
+
+- All user-facing CLI output, errors, docs, and comments must be in **English**.
+- Do not add Russian strings to code or documentation.
+
+## Stack
+
+- Python 3.10+
+- **yt-dlp** for downloads, **python-dotenv** for tag config
+- **FFmpeg** must be available on PATH for video merge and mp3 extraction
+
+## CLI Contract
+
+- Global command name: `ydl`
+- Usage: `ydl <links-file> [--env PATH]`
+- Links file format per line: `URL [tag] [mp3]` (URL required; tag and mp3 optional)
+- Tags map to folders via `.env` (`TAG=absolute/path`). Missing tag uses `DEFAULT`.
+
+## Code Style
+
+- Keep modules focused: `parser`, `config`, `downloader`, `cli`, `logger`
+- Prefer clear error messages over silent failures
+- Log progress with `[index/total]`, percentage, and a final summary
+- Minimize scope; match existing patterns when editing
+
+## Installation
+
+- Entry point: `ydl = ydl.cli:main` in `pyproject.toml`
+- Windows: `install.ps1` adds Python Scripts to user PATH
+- Do not hardcode user-specific paths in source code

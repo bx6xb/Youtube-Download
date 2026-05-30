@@ -1,0 +1,16 @@
+# One link per line: URL [tag] [mp3]
+# Lines starting with # are ignored.
+
+# Video to default folder (Downloads)
+https://www.youtube.com/watch?v=dQw4w9WgXcQ
+
+# Video to a custom tag folder (requires "music" in .env)
+https://www.youtube.com/watch?v=dQw4w9WgXcQ music
+
+# Audio only (mp3) to default folder
+https://www.youtube.com/watch?v=dQw4w9WgXcQ mp3
+
+# Audio only to a custom tag folder
+https://www.youtube.com/watch?v=dQw4w9WgXcQ music mp3
+
+https://www.youtube.com/watch?v=dQw4w9WgXcQ vfx
